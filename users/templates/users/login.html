@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h1>Вход</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <p>{{ form.username.label_tag }} {{ form.username }} {{ form.username.errors }}</p>
+  <p>{{ form.password.label_tag }} {{ form.password }} {{ form.password.errors }}</p>
+  <p>
+    <label for="{{ form.captcha.id_for_label }}">Решите пример: {{ form.captcha_question }}</label>
+    {{ form.captcha }}
+    {{ form.captcha.errors }}
+  </p>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit">Войти</button>
+</form>
+{% endblock %}

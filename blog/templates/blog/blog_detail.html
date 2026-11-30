@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ blog.title }}{% endblock %}
+{% block content %}
+<article data-blog-id="{{ blog.pk }}">
+  <h1>{{ blog.title }}</h1>
+  {% if blog.image %}<img src="{% static blog.image %}" alt="{{ blog.title }}">{% endif %}
+  <p class="content">{{ blog.content }}</p>
+  <p>Просмотры: <span id="view-count">{{ blog.likes }}</span></p>
+</article>
+{% if user.is_authenticated %}
+  <p>
+    <a href="{% url 'blog:update' blog.pk %}">Редактировать статью</a> ·
+    <a href="{% url 'blog:delete' blog.pk %}">Удалить статью</a>
+  </p>
+{% endif %}
+<a href="{% url 'blog:list' %}">Вернуться к каталогу</a>
+{% endblock %}

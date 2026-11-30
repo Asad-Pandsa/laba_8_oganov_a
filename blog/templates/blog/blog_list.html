@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Каталог художников{% endblock %}
+{% block content %}
+<h1>Каталог художников</h1>
+<p>Статьи о жизни и творчестве известных художников.</p>
+<ul class="articles">
+  {% for blog in blogs %}
+    <li class="article-card">
+      <a href="{% url 'blog:detail' blog.pk %}">
+        {% if blog.image %}<img src="{% static blog.image %}" alt="{{ blog.title }}">{% endif %}
+        <div><h2>{{ blog.title }}</h2><p>{{ blog.content|truncatewords:28 }}</p></div>
+      </a>
+      <div><p>Просмотры: {{ blog.likes }}</p></div>
+    </li>
+  {% empty %}
+    <li>Пока нет статей.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

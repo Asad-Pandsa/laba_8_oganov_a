@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{% if blog %}Редактировать{% else %}Создать{% endif %} статью{% endblock %}
+{% block content %}
+<h1>{% if blog %}Редактировать статью{% else %}Создать статью{% endif %}</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Сохранить</button>
+</form>
+<p><a href="{% url 'blog:list' %}">Вернуться к каталогу</a></p>
+{% endblock %}

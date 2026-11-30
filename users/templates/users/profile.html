@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+<h1>Личный кабинет</h1>
+<p>Имя пользователя: <strong>{{ request.user.username }}</strong></p>
+<p>Электронная почта: <strong>{{ request.user.email }}</strong></p>
+<form method="post" action="{% url 'users:logout' %}">
+  {% csrf_token %}
+  <button type="submit">Выйти</button>
+</form>
+{% endblock %}

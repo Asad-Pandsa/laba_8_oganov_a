@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Удалить статью{% endblock %}
+{% block content %}
+<h1>Удалить статью?</h1>
+<p>Статья «{{ blog.title }}» будет удалена без возможности восстановления.</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Подтвердить удаление</button>
+</form>
+<p><a href="{% url 'blog:detail' blog.pk %}">Отмена</a></p>
+{% endblock %}
